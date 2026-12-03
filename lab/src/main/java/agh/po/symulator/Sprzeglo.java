@@ -1,6 +1,6 @@
-package symulator;
+package agh.po.symulator;
 
-public class Sprzeglo extends Komponent{
+public class Sprzeglo extends Komponent {
     boolean stanSprzegla;
 
     public Sprzeglo(String producent, String model) {

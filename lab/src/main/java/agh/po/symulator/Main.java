@@ -1,7 +1,7 @@
-package symulator;
+package agh.po.symulator;
 
 public class Main {
-    static void main(String[] args){
+    public static void main(String[] args){
         Silnik silnik = new Silnik("BMW","N57",7000);
         Sprzeglo sprzeglo = new Sprzeglo("Sachs","SRE 240");
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("BMW","ZF 8HP",8,sprzeglo);

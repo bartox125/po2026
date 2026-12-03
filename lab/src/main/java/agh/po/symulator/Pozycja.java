@@ -1,4 +1,4 @@
-package symulator;
+package agh.po.symulator;
 
 public class Pozycja {
     double x=0;
@@ -10,6 +10,9 @@ public class Pozycja {
         double odleglosc = Math.sqrt(Math.pow(dx,2) + Math.pow(dy,2));
         double krok=V*dt;
 
+        if (krok <= 0) {
+            return;
+        }
         if (odleglosc <= krok) {
             this.x = cel.x;
             this.y = cel.y;

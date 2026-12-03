@@ -1,4 +1,4 @@
-package symulator;
+package agh.po.symulator;
 
 import org.junit.jupiter.api.Test;
 
