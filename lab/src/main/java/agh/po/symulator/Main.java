@@ -28,5 +28,26 @@ public class Main {
 
         autko.wylacz();
         System.out.println("\nPo wylaczeniu:\n" + autko);
+
+        symulacjaRuchu();
+    }
+
+    // Przyklad liczbowy z Lab8: (0, 0) -> (3, 4), v = 10, dt = 0.1
+    static void symulacjaRuchu() {
+        Pozycja pozycja = new Pozycja();
+        Pozycja cel = new Pozycja();
+        cel.x = 3;
+        cel.y = 4;
+        double v = 10;
+        double dt = 0.1;
+
+        System.out.println("\nSymulacja ruchu do celu " + cel.getPozycja() + ", v = " + v + ", dt = " + dt);
+        System.out.printf("krok 0: (%.2f, %.2f)%n", pozycja.x, pozycja.y);
+        int krok = 0;
+        while (pozycja.x != cel.x || pozycja.y != cel.y) {
+            pozycja.przemiesc(dt, v, cel);
+            krok++;
+            System.out.printf("krok %d: (%.2f, %.2f)%n", krok, pozycja.x, pozycja.y);
+        }
     }
 }
