@@ -7,6 +7,7 @@ i nie potwierdzone. **do uzupełnienia** = numer występuje w `PLAN.md`, ale tre
 > **Uwaga:** plik odtworzono po usunięciu poprzedniej wersji (commit `04f3bdb`). D1–D17 pochodzą z jej historii,
 > poprawione tam, gdzie diagramy zmieniły się w commicie `647210b`. D18–D33 wyprowadzono z diagramów
 > (`03-diagram-klas`, `02-sekwencja-*`, `01-przypadki-uzycia`). Numery i zakres D18–D31 trzeba potwierdzić.
+> D34–D36 powstały przy implementacji (etap A2).
 
 ## Architektura
 
@@ -63,7 +64,14 @@ i nie potwierdzone. **do uzupełnienia** = numer występuje w `PLAN.md`, ale tre
 | D31 | **Wyjątki są sprawdzane:** `SystemPlikowException extends Exception`. | przyjęte |
 | D32 | **Po zalogowaniu `biezacyKatalog` = `/home/<login>`.** Gdy katalogu domowego nie ma, `biezacyKatalog` = korzeń. | przyjęte |
 | D33 | **Po wczytaniu całości brakujące `/home` lub `/home/<login>` są dotwarzane** (`uzupelnijKatalogiDomowe`): `/home` należy do `root`, `/home/<login>` do konta, prawa domyślne. Węzeł `/home/<login>`, który nie jest katalogiem, przerywa wczytanie (`BladOperacjiException`). | przyjęte |
-| D34 | **`setPrawa` zapisuje kopię, `getPrawa` zwraca kopię** (`new PrawaDostepu(prawa)`, konstruktor kopiujący). `PrawaDostepu` jest mutowalna, więc węzeł nie współdzieli obiektu z wywołującym (np. GUI albo ten sam obiekt przekazany dla dwóch węzłów), a zmiana praw jest możliwa tylko przez `setPrawa`, czyli po sprawdzeniu `KontrolaDostepu` (reguła 3). Skutek: `wezel.getPrawa().nadaj(...)` nic nie zmienia. Żeby zmienić prawa, trzeba pobrać kopię, zmodyfikować ją i przekazać do `SystemPlikow.zmienPrawa`. Nowy węzeł dostaje domyślne prawa z konstruktora `PrawaDostepu()`. | propozycja (zmiana diagramu, wymaga zgody drugiej osoby, reguła 1) |
+| D34 | **`setPrawa` zapisuje kopię, `getPrawa` zwraca kopię** (`new PrawaDostepu(prawa)`, konstruktor kopiujący). `PrawaDostepu` jest mutowalna, więc węzeł nie współdzieli obiektu z wywołującym (np. GUI albo ten sam obiekt przekazany dla dwóch węzłów), a zmiana praw jest możliwa tylko przez `setPrawa`, czyli po sprawdzeniu `KontrolaDostepu` (reguła 3). Skutek: `wezel.getPrawa().nadaj(...)` nic nie zmienia. Żeby zmienić prawa, trzeba pobrać kopię, zmodyfikować ją i przekazać do `SystemPlikow.zmienPrawa`. Nowy węzeł dostaje domyślne prawa z konstruktora `PrawaDostepu()`. | propozycja (zmiana diagramu, wymaga zgody drugiej osoby, reguła 1); zaimplementowane w A2 (`WezelSystemuPlikow`) |
+
+## Etap A2: drzewo plików (D35–D36)
+
+| ID | Decyzja | Status |
+|---|---|---|
+| D35 | **`Katalog.dodajDziecko` odłącza węzeł od poprzedniego rodzica**, dopiero gdy przejdą wszystkie warunki (nazwa `/`, cykl, zajęta nazwa). Węzeł nigdy nie leży na dwóch listach dzieci naraz, a nieudane dodanie zostawia go w starym katalogu. Dzięki temu `wczytajKatalogDomowy` (sekwencja `02-sekwencja-wczytaj-katalog-domowy`) przenosi dzieci wczytanego katalogu bez osobnego `usunDziecko`. Przenoszenie (`02-sekwencja-przenies-element`) działa bez zmian. Sygnatury się nie zmieniają. | propozycja (wymaga zgody drugiej osoby) |
+| D36 | **Reguły nazw węzłów** (`WezelSystemuPlikow`): nazwa nie jest `null` ani pusta (same spacje), nie zawiera `/` i nie jest `.` ani `..`. Nazwa `/` jest zarezerwowana dla katalogu głównego: dostaje ją tylko `Katalog` w konstruktorze, nigdy `Plik` ani `ustawNazwe`, a węzła o tej nazwie nie można dodać do katalogu. Plik i katalog dzielą przestrzeń nazw w katalogu, wielkość liter ma znaczenie. Naruszenie w modelu to błąd programisty (`IllegalArgumentException`, `NullPointerException` dla `null`). `SystemPlikow` sprawdza warunki wcześniej i zgłasza `BladOperacjiException`. | propozycja (wymaga zgody drugiej osoby) |
 
 ## Uproszczenia (świadome)
 
@@ -77,3 +85,8 @@ i nie potwierdzone. **do uzupełnienia** = numer występuje w `PLAN.md`, ale tre
 1. Jaki wyjątek rzuca `wymagajZalogowanego()`, gdy nikt nie jest zalogowany? Propozycja: `BrakUprawnienException`.
 2. Czy `zmienWlasciciela` ma wymagać, żeby nowy właściciel istniał w rejestrze? Propozycja: tak, inaczej `BladOperacjiException`.
 3. Uzupełnić treść D22–D24, D26, D29–D30 (zob. wyżej) i potwierdzić zakres D18, D27.
+4. Czy nazwy węzłów mogą zawierać znaki sterujące (np. `\n`, `\t`) albo spacje na początku i końcu? Teraz model
+   (D36) je przepuszcza. Propozycja: odrzucać znaki sterujące, spacje na brzegach zostawić.
+5. Jak wczytanie z pliku (B5, `WezelDane.doWezla`) obsłuży ręcznie zmieniony plik z niepoprawną nazwą (D36) albo
+   dwoma elementami o tej samej nazwie? Model rzuca wtedy `IllegalArgumentException`. Propozycja: `SystemPlikowZapis`
+   łapie go i zgłasza `BladOperacjiException` (D17: błąd pliku), a obecna struktura zostaje (D14).
