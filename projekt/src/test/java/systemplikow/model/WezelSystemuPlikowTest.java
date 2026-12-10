@@ -46,6 +46,22 @@ class WezelSystemuPlikowTest {
     }
 
     @Test
+    void plikNieMozeMiecNazwyKorzenia() {
+        assertThrows(IllegalArgumentException.class, () -> new Plik("/", JAN, ""));
+    }
+
+    @Test
+    void ustawNazweNaUkosnikJestOdrzucanaTakzeBezRodzica() {
+        Katalog katalog = new Katalog("k", JAN);
+        Plik plik = new Plik("a.txt", JAN, "");
+
+        assertThrows(IllegalArgumentException.class, () -> katalog.ustawNazwe("/"));
+        assertThrows(IllegalArgumentException.class, () -> plik.ustawNazwe("/"));
+        assertEquals("k", katalog.getNazwa());
+        assertEquals("a.txt", plik.getNazwa());
+    }
+
+    @Test
     void ustawNazweZmieniaNazweISciezke() {
         Katalog korzen = new Katalog("/", ROOT);
         Plik plik = new Plik("a.txt", JAN, "");
@@ -218,18 +234,18 @@ class WezelSystemuPlikowTest {
 
     @Test
     void tenSamObiektPrawDlaDwochWezlowNieJestWspoldzielony() {
+        // D34: ten sam obiekt przekazany dwóm węzłom; bez kopii w setPrawa zmiana obiektu dotarłaby do obu
         Plik a = new Plik("a.txt", JAN, "");
         Plik b = new Plik("b.txt", JAN, "");
         PrawaDostepu prawa = new PrawaDostepu();
 
         a.setPrawa(prawa);
         b.setPrawa(prawa);
-        PrawaDostepu zmienione = a.getPrawa();
-        zmienione.odbierz(ODCZYT, false);
-        a.setPrawa(zmienione);
+        prawa.odbierz(ODCZYT, false);
+        prawa.nadaj(ZAPIS, false);
 
-        assertFalse(a.getPrawa().czyPozwala(ODCZYT, false));
-        assertTrue(b.getPrawa().czyPozwala(ODCZYT, false));
+        assertEquals("rwxr-x", a.getPrawa().toString());
+        assertEquals("rwxr-x", b.getPrawa().toString());
     }
 
     @Test

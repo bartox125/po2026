@@ -21,7 +21,8 @@ public abstract class WezelSystemuPlikow {
      * Nowy węzeł bez rodzica, z domyślnymi prawami {@code rwxr-x} (D19, D34).
      *
      * @param nazwa nazwa bez znaku {@code /}, różna od {@code .} i {@code ..}; wyjątkiem jest nazwa {@code /}
-     *              zarezerwowana dla katalogu głównego (D18), który nie może mieć rodzica
+     *              zarezerwowana dla katalogu głównego (D18, D36), który nie może mieć rodzica;
+     *              {@link Plik} nie może jej dostać
      */
     protected WezelSystemuPlikow(String nazwa, Uzytkownik wlasciciel) {
         this.nazwa = sprawdzNazwe(nazwa);
@@ -33,15 +34,16 @@ public abstract class WezelSystemuPlikow {
     }
 
     /**
-     * Zmienia nazwę węzła. Gdy węzeł leży w katalogu, nowa nazwa nie może być zajęta przez inny element
-     * tego katalogu ani być nazwą {@code /}. Ochronę korzenia (D27) zapewnia {@code SystemPlikow}.
+     * Zmienia nazwę węzła. Nowa nazwa nie może być nazwą {@code /} (nadaje się ją tylko w konstruktorze
+     * korzenia, D36), a gdy węzeł leży w katalogu, nie może też być zajęta przez inny element tego katalogu.
+     * Ochronę korzenia (D27) zapewnia {@code SystemPlikow}.
      */
     public void ustawNazwe(String nowaNazwa) {
         String nowa = sprawdzNazwe(nowaNazwa);
+        if (czyNazwaKorzenia(nowa)) {
+            throw new IllegalArgumentException("Nazwa \"/\" jest zarezerwowana dla katalogu głównego");
+        }
         if (rodzic != null) {
-            if (czyNazwaKorzenia(nowa)) {
-                throw new IllegalArgumentException("Nazwa \"/\" jest zarezerwowana dla katalogu głównego");
-            }
             WezelSystemuPlikow zajety = rodzic.znajdzDziecko(nowa);
             if (zajety != null && zajety != this) {
                 throw new IllegalArgumentException("W katalogu jest już element o nazwie \"" + nowa + "\"");
