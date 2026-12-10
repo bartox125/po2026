@@ -90,6 +90,66 @@ class KatalogTest {
     }
 
     @Test
+    void dodajDzieckoOdlaczaWezelOdPoprzedniegoRodzica() {
+        Katalog a = new Katalog("a", JAN);
+        Katalog b = new Katalog("b", JAN);
+        Plik plik = new Plik("p.txt", JAN, "abc");
+        a.dodajDziecko(plik);
+
+        b.dodajDziecko(plik);
+
+        assertSame(b, plik.getRodzic());
+        assertTrue(a.czyPusty());
+        assertEquals(List.of(plik), b.getDzieci());
+        assertEquals(0, a.getRozmiar());
+        assertEquals(3, b.getRozmiar());
+    }
+
+    @Test
+    void usuniecieZeStaregoRodzicaPoPrzeniesieniuNieZerujeNowegoRodzica() {
+        Katalog a = new Katalog("a", JAN);
+        Katalog b = new Katalog("b", JAN);
+        Plik plik = new Plik("p.txt", JAN, "");
+        a.dodajDziecko(plik);
+        b.dodajDziecko(plik);
+
+        a.usunDziecko(plik); // plik nie jest już dzieckiem a, więc nic się nie dzieje
+
+        assertSame(b, plik.getRodzic());
+        assertEquals("b/p.txt", plik.getSciezka());
+    }
+
+    @Test
+    void nieudaneDodanieZostawiaWezelWStarymKatalogu() {
+        Katalog a = new Katalog("a", JAN);
+        Katalog b = new Katalog("b", JAN);
+        Plik plik = new Plik("p.txt", JAN, "");
+        a.dodajDziecko(plik);
+        b.dodajDziecko(new Plik("p.txt", JAN, ""));
+
+        assertThrows(IllegalArgumentException.class, () -> b.dodajDziecko(plik));
+
+        assertSame(a, plik.getRodzic());
+        assertEquals(List.of(plik), a.getDzieci());
+        assertEquals(1, b.getDzieci().size());
+    }
+
+    @Test
+    void nieudaneDodanieZPowoduCykluZostawiaKatalogWStarymMiejscu() {
+        Katalog korzen = new Katalog("/", ROOT);
+        Katalog a = new Katalog("a", JAN);
+        Katalog pod = new Katalog("pod", JAN);
+        korzen.dodajDziecko(a);
+        a.dodajDziecko(pod);
+
+        assertThrows(IllegalArgumentException.class, () -> pod.dodajDziecko(a));
+
+        assertSame(korzen, a.getRodzic());
+        assertEquals(List.of(a), korzen.getDzieci());
+        assertEquals("/a/pod", pod.getSciezka());
+    }
+
+    @Test
     void dodajDzieckoNullToNullPointerException() {
         assertThrows(NullPointerException.class, () -> new Katalog("k", JAN).dodajDziecko(null));
     }
@@ -120,6 +180,15 @@ class KatalogTest {
 
         assertSame(a, plik.getRodzic()); // obcy katalog nie może odłączyć węzła
         assertEquals(List.of(plik), a.getDzieci());
+    }
+
+    @Test
+    void usunDzieckoNullNicNieZmienia() {
+        Katalog katalog = new Katalog("k", JAN);
+        katalog.dodajDziecko(new Plik("a.txt", JAN, ""));
+
+        assertDoesNotThrow(() -> katalog.usunDziecko(null));
+        assertEquals(1, katalog.getDzieci().size());
     }
 
     @Test
@@ -211,6 +280,7 @@ class KatalogTest {
         assertEquals(List.of(nowyPlik), domowy.getDzieci());
         assertSame(domowy, nowyPlik.getRodzic());
         assertEquals("jan/nowy.txt", nowyPlik.getSciezka());
+        assertTrue(nowy.czyPusty()); // dodajDziecko odłączył dziecko od wczytanego katalogu
     }
 
     // --- czyPusty ---

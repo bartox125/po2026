@@ -17,11 +17,14 @@ public class Katalog extends WezelSystemuPlikow {
     }
 
     /**
-     * Dopisuje węzeł do katalogu i ustawia mu rodzica na {@code this}. Nie odłącza węzła od poprzedniego
-     * rodzica: przy przenoszeniu {@code SystemPlikow} najpierw woła {@link #usunDziecko} na starym katalogu.
+     * Dopisuje węzeł do katalogu i ustawia mu rodzica na {@code this}. Gdy węzeł ma już innego rodzica, najpierw
+     * zostaje z niego odłączony ({@link #usunDziecko}), więc węzeł nigdy nie leży na dwóch listach dzieci naraz.
+     * Odłączenie następuje dopiero po pomyślnym sprawdzeniu warunków: gdy dodanie się nie uda, węzeł zostaje
+     * w starym katalogu.
      *
-     * @throws IllegalArgumentException gdy nazwa jest zajęta, węzeł to korzeń ({@code /})
-     *                                  albo katalog miałby trafić do samego siebie lub swojego potomka
+     * @throws IllegalArgumentException gdy nazwa jest zajęta (także gdy węzeł już jest dzieckiem tego katalogu),
+     *                                  węzeł to korzeń ({@code /}) albo katalog miałby trafić do samego siebie
+     *                                  lub swojego potomka
      */
     public void dodajDziecko(WezelSystemuPlikow wezel) {
         Objects.requireNonNull(wezel, "wezel");
@@ -33,6 +36,10 @@ public class Katalog extends WezelSystemuPlikow {
         }
         if (znajdzDziecko(wezel.getNazwa()) != null) {
             throw new IllegalArgumentException("W katalogu jest już element o nazwie \"" + wezel.getNazwa() + "\"");
+        }
+        Katalog poprzedniRodzic = wezel.getRodzic();
+        if (poprzedniRodzic != null) {
+            poprzedniRodzic.usunDziecko(wezel);
         }
         dzieci.add(wezel);
         wezel.setRodzic(this);

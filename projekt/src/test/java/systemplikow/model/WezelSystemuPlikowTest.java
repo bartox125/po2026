@@ -95,6 +95,19 @@ class WezelSystemuPlikowTest {
         assertEquals("a.txt", a.getNazwa());
     }
 
+    @Test
+    void ustawNazweWezlaBezRodzicaSprawdzaTylkoPoprawnoscNazwy() {
+        Plik plik = new Plik("a.txt", JAN, "");
+
+        plik.ustawNazwe("b.txt");
+
+        assertEquals("b.txt", plik.getNazwa());
+        assertEquals("b.txt", plik.getSciezka());
+        assertThrows(IllegalArgumentException.class, () -> plik.ustawNazwe("x/y"));
+        assertThrows(IllegalArgumentException.class, () -> plik.ustawNazwe("."));
+        assertEquals("b.txt", plik.getNazwa());
+    }
+
     // --- getSciezka ---
 
     @Test
@@ -131,6 +144,22 @@ class WezelSystemuPlikowTest {
         b.dodajDziecko(plik);
 
         assertEquals("/b/p.txt", plik.getSciezka());
+    }
+
+    @Test
+    void zmianaNazwyKataloguPosredniegoZmieniaSciezkiPotomkow() {
+        Katalog korzen = new Katalog("/", ROOT);
+        Katalog home = new Katalog("home", ROOT);
+        Katalog jan = new Katalog("jan", JAN);
+        Plik notatki = new Plik("notatki.txt", JAN, "");
+        korzen.dodajDziecko(home);
+        home.dodajDziecko(jan);
+        jan.dodajDziecko(notatki);
+
+        home.ustawNazwe("domy");
+
+        assertEquals("/domy/jan", jan.getSciezka());
+        assertEquals("/domy/jan/notatki.txt", notatki.getSciezka());
     }
 
     @Test
