@@ -1,22 +1,27 @@
 package agh.po.symulator;
 
 public class Samochod {
-    Silnik silnik;
-    SkrzyniaBiegow skrzynia;
-    Pozycja pozycja;
+    private String model;
+    public Silnik silnik;
+    public SkrzyniaBiegow skrzynia;
+    public Pozycja pozycja;
 
-    public Samochod(Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja pozycja) {
+    public Samochod(String model,Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja pozycja) {
+        this.model=model;
         this.silnik = silnik;
         this.skrzynia = skrzynia;
         this.pozycja = pozycja;
     }
 
-    void wlacz(){
+    public void wlacz(){
         silnik.uruchom();
     }
-    void wylacz(){
+    public void wylacz(){
         silnik.zatrzymaj();
         skrzynia.zerujBieg();
+    }
+    public String getModel(){
+        return model;
     }
 
     @Override

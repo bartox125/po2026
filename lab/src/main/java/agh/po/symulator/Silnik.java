@@ -19,12 +19,12 @@ public class Silnik extends Komponent{
         this.obroty=0;
     }
 
-    void zwiekszObroty(){
+    public void zwiekszObroty(){
         if(obroty+100<this.maxObroty){
             this.obroty+=100;
         }
     }
-    void zmniejszObroty(){
+    public void zmniejszObroty(){
         if(obroty-100>=OBROTY_JALOWE){
             this.obroty-=100;
         }
@@ -32,6 +32,9 @@ public class Silnik extends Komponent{
 
     public int getObroty(){
         return obroty;
+    }
+    public int getMaxObroty(){
+        return maxObroty;
     }
 
     @Override

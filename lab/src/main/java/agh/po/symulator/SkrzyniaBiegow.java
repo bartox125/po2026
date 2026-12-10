@@ -4,7 +4,7 @@ public class SkrzyniaBiegow extends Komponent{
     int aktualnyBieg;
     int iloscBiegow;
     int przelozenie;
-    Sprzeglo sprzeglo;
+    public Sprzeglo sprzeglo;
 
     public SkrzyniaBiegow(String producent, String model, int iloscBiegow,Sprzeglo sprzeglo) {
         super(producent, model);
@@ -14,13 +14,13 @@ public class SkrzyniaBiegow extends Komponent{
         this.sprzeglo = sprzeglo;
     }
 
-    void zwiekszBieg() throws SprzegloException {
+    public void zwiekszBieg() throws SprzegloException {
         sprawdzSprzeglo();
         if(aktualnyBieg<iloscBiegow){
             aktualnyBieg++;
         }
     }
-    void zmniejszBieg() throws SprzegloException {
+    public void zmniejszBieg() throws SprzegloException {
         sprawdzSprzeglo();
         if(aktualnyBieg>0){
             aktualnyBieg--;
@@ -31,6 +31,12 @@ public class SkrzyniaBiegow extends Komponent{
             throw new SprzegloException("Nie mozna zmienic biegu bez wcisnietego sprzegla");
         }
     }
+
+    public int getBieg(){
+        return  aktualnyBieg;
+    }
+    public int getIloscBiegow(){return iloscBiegow;}
+
     void zerujBieg(){
         aktualnyBieg=0;
     }
