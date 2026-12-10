@@ -28,7 +28,7 @@ kolumny, których zależności są już odhaczone. Po skończeniu zadania odhacz
 
 | ID | Programista B — konta i wyjątki | Zależy od |
 |---|---|---|
-| B1 | [ ] Pakiet `wyjatki` (4 klasy, sprawdzane `extends Exception` wg D31, konstruktory wg D28), `RolaUzytkownika`, `Uzytkownik` (BCrypt), `RejestrUzytkownikow` + testy (hasło nie jest przechowywane jawnie, `sprawdzHaslo`, duplikat loginu). **Zrobić najpierw, A2 i A3 tego potrzebują.** | etap 0 |
+| B1 | [x] Pakiet `wyjatki` (4 klasy, sprawdzane `extends Exception` wg D31, konstruktory wg D28), `RolaUzytkownika`, `Uzytkownik` (BCrypt), `RejestrUzytkownikow` + testy (hasło nie jest przechowywane jawnie, `sprawdzHaslo`, duplikat loginu). **Zrobić najpierw, A2 i A3 tego potrzebują.** | etap 0 |
 | B2 | [ ] Szkielet `SystemPlikow`: pola, stałe, konstruktor (buduje `/`, `/home`, `/home/<login>`, D18, D19), `utworzKatalogDomowy`, `znajdzKatalogDomowy`, `uzupelnijKatalogiDomowe`, a **pozostałe** metody z diagramu jako `throw new UnsupportedOperationException()`. Szybki merge do `main`. | B1, A2 |
 
 ## Etap 2 — logika (równolegle)
