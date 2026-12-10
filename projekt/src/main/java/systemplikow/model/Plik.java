@@ -8,9 +8,15 @@ public class Plik extends WezelSystemuPlikow {
 
     private String tresc;
 
-    /** @param tresc treść pliku; {@code null} oznacza pusty plik */
+    /**
+     * @param tresc treść pliku; {@code null} oznacza pusty plik
+     * @throws IllegalArgumentException także dla nazwy {@code /}, zarezerwowanej dla katalogu głównego (D36)
+     */
     public Plik(String nazwa, Uzytkownik wlasciciel, String tresc) {
         super(nazwa, wlasciciel);
+        if (czyNazwaKorzenia(nazwa)) {
+            throw new IllegalArgumentException("Plik nie może mieć nazwy \"/\" zarezerwowanej dla katalogu głównego");
+        }
         this.tresc = tresc == null ? "" : tresc;
     }
 
