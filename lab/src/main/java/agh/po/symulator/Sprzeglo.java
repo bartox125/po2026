@@ -15,6 +15,15 @@ public class Sprzeglo extends Komponent {
         stanSprzegla=false;
     }
 
+    public String getStanSprzegla(){
+        if (stanSprzegla){
+            return "wciśnięte";
+        }
+        else {
+            return "zwolnione";
+        }
+    }
+
     @Override
     public String toString() {
         return "Sprzeglo " + producent + " " + model + ": " + (stanSprzegla ? "wcisniete" : "zwolnione");

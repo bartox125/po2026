@@ -44,7 +44,7 @@ public class SamochodController {
     private SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("BMW","ZF 8HP",8,sprzeglo);
     private Pozycja pozycja = new Pozycja();
 
-    private Samochod samochod= new Samochod("BMW",silnik,skrzynia,pozycja);
+    private Samochod samochod= new Samochod("BMW",silnik,skrzynia,pozycja,"KRA219CV",2300);
 
     public void onStartButton(){
         samochod.wlacz();
@@ -93,14 +93,19 @@ public class SamochodController {
 
     public void refresh(){
         modelTextField.setText(samochod.getModel());
+        registrationTextField.setText(samochod.getPlate());
+        weightTextField.setText(String.valueOf(samochod.getWeight()));
+        carStateTextField.setText(samochod.getState());
         rpmTextField.setText(String.valueOf(samochod.silnik.getObroty()));
         maxRpmTextField.setText(String.valueOf(samochod.silnik.getMaxObroty()));
         gearboxModelTextField.setText(samochod.skrzynia.getModel());
         gearboxProducerTextField.setText(samochod.skrzynia.getProducent());
         gearCountTextField.setText(String.valueOf(samochod.skrzynia.getIloscBiegow()));
+        gearTextField.setText(String.valueOf(samochod.skrzynia.getBieg()));
         engineModelTextField.setText(samochod.silnik.getModel());
         engineProducerTextField.setText(samochod.silnik.getProducent());
         clutchModelTextField.setText(samochod.skrzynia.sprzeglo.getModel());
         clutchProducerTextField.setText(samochod.skrzynia.sprzeglo.getProducent());
+        clutchStateTextField.setText(samochod.skrzynia.sprzeglo.getStanSprzegla());
     }
 }

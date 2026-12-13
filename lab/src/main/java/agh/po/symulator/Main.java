@@ -7,7 +7,7 @@ public class Main {
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("BMW","ZF 8HP",8,sprzeglo);
         Pozycja pozycja = new Pozycja();
 
-        Samochod autko = new Samochod("BMW",silnik,skrzynia,pozycja);
+        Samochod autko = new Samochod("BMW",silnik,skrzynia,pozycja,"KK6789J",1897);
         System.out.println(autko);
 
         autko.wlacz();

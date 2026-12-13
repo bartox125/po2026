@@ -35,7 +35,9 @@ public class SkrzyniaBiegow extends Komponent{
     public int getBieg(){
         return  aktualnyBieg;
     }
-    public int getIloscBiegow(){return iloscBiegow;}
+    public int getIloscBiegow(){
+        return iloscBiegow;
+    }
 
     void zerujBieg(){
         aktualnyBieg=0;
