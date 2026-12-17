@@ -9,7 +9,7 @@ class PozycjaTest {
     private static final double DELTA = 1e-9;
 
     private static Pozycja pozycja(double x, double y) {
-        Pozycja p = new Pozycja();
+        Pozycja p = new Pozycja(0,0);
         p.x = x;
         p.y = y;
         return p;

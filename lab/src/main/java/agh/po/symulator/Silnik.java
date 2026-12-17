@@ -1,7 +1,7 @@
 package agh.po.symulator;
 
 public class Silnik extends Komponent{
-    static final int OBROTY_JALOWE = 1000;
+    static final int OBROTY_JALOWE = 800;
 
     int maxObroty;
     int obroty;

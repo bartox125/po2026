@@ -5,8 +5,8 @@ public class Main {
         Silnik silnik = new Silnik("BMW","N57",7000);
         Sprzeglo sprzeglo = new Sprzeglo("Sachs","SRE 240");
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow("BMW","ZF 8HP",8,sprzeglo);
-        Pozycja pozycja = new Pozycja();
-
+        Pozycja pozycja = new Pozycja(0,0);
+        Pozycja nowyCel = new Pozycja(100,200);
         Samochod autko = new Samochod("BMW",silnik,skrzynia,pozycja,"KK6789J",1897);
         System.out.println(autko);
 
@@ -14,14 +14,18 @@ public class Main {
         System.out.println("\nPo wlaczeniu:\n" + autko);
 
         try {
-            autko.skrzynia.sprzeglo.wcisnij();
-            autko.skrzynia.zwiekszBieg();
-            autko.skrzynia.zwiekszBieg();
-            autko.skrzynia.zmniejszBieg();
+            autko.wcisnijSprzeglo();
+            autko.zwiekszBieg();
+            autko.zwiekszBieg();
+            autko.zmniejszBieg();
             System.out.println("\nPo zmianie biegow (sprzeglo wcisniete):\n" + autko);
+            autko.zwolnijSprzeglo();
 
-            autko.skrzynia.sprzeglo.zwolnij();
-            autko.skrzynia.zwiekszBieg(); // rzuci wyjatek
+            autko.jedzDo(nowyCel);
+            long endTime = System.currentTimeMillis() + 2000;
+            while (System.currentTimeMillis() < endTime){
+                System.out.println(autko.getPozycja().getPozycja());
+            }
         } catch (SprzegloException e) {
             System.out.println("\nBlad: " + e.getMessage());
         }
@@ -29,25 +33,25 @@ public class Main {
         autko.wylacz();
         System.out.println("\nPo wylaczeniu:\n" + autko);
 
-        symulacjaRuchu();
+        //symulacjaRuchu();
     }
 
-    // Przyklad liczbowy z Lab8: (0, 0) -> (3, 4), v = 10, dt = 0.1
-    static void symulacjaRuchu() {
-        Pozycja pozycja = new Pozycja();
-        Pozycja cel = new Pozycja();
-        cel.x = 3;
-        cel.y = 4;
-        double v = 10;
-        double dt = 0.1;
 
-        System.out.println("\nSymulacja ruchu do celu " + cel.getPozycja() + ", v = " + v + ", dt = " + dt);
-        System.out.printf("krok 0: (%.2f, %.2f)%n", pozycja.x, pozycja.y);
-        int krok = 0;
-        while (pozycja.x != cel.x || pozycja.y != cel.y) {
-            pozycja.przemiesc(dt, v, cel);
-            krok++;
-            System.out.printf("krok %d: (%.2f, %.2f)%n", krok, pozycja.x, pozycja.y);
-        }
-    }
+//    static void symulacjaRuchu() {
+//        Pozycja pozycja = new Pozycja();
+//        Pozycja cel = new Pozycja();
+//        cel.x = 3;
+//        cel.y = 4;
+//        double v = 10;
+//        double dt = 0.1;
+//
+//        System.out.println("\nSymulacja ruchu do celu " + cel.getPozycja() + ", v = " + v + ", dt = " + dt);
+//        System.out.printf("krok 0: (%.2f, %.2f)%n", pozycja.x, pozycja.y);
+//        int krok = 0;
+//        while (pozycja.x != cel.x || pozycja.y != cel.y) {
+//            pozycja.przemiesc(dt, v, cel);
+//            krok++;
+//            System.out.printf("krok %d: (%.2f, %.2f)%n", krok, pozycja.x, pozycja.y);
+//        }
+//    }
 }

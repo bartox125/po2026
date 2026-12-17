@@ -1,9 +1,13 @@
 package agh.po.symulator;
 
 public class Pozycja {
-    double x=0;
-    double y=0;
+    double x;
+    double y;
 
+    public Pozycja(double x, double y){
+        this.x=x;
+        this.y=y;
+    }
     void przemiesc(double dt,double V,Pozycja cel){
         double dx=cel.x-this.x;
         double dy=cel.y-this.y;
@@ -21,6 +25,11 @@ public class Pozycja {
             this.y += dy / odleglosc * krok;
         }
     }
+
+    boolean rowna(Pozycja inna) {
+        return Math.abs(x - inna.x) < 1e-6 && Math.abs(y - inna.y) < 1e-6;
+    }
+
     public double getX(){
         return x;
     }
