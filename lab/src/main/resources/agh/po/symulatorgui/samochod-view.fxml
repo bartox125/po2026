@@ -38,6 +38,7 @@
             <ComboBox fx:id="carComboBox" prefWidth="220" promptText="wybierz samochód"/>
             <Button fx:id="addCarButton" text="Dodaj nowy"/>
             <Button fx:id="removeCarButton" text="Usuń"/>
+            <Button fx:id="rideTo" text="Jedź do"/>
         </HBox>
     </top>
 

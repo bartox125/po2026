@@ -41,13 +41,12 @@ public class Samochod {
     public int getWeight(){
         return waga;
     }
+    public Pozycja getPozycja(){
+        return pozycja;
+    }
 
     @Override
     public String toString() {
-        return "Samochod:\n"
-                + "  " + silnik + "\n"
-                + "  " + skrzynia + "\n"
-                + "  " + skrzynia.sprzeglo + "\n"
-                + "  Pozycja: " + pozycja.getPozycja();
+        return getModel() + " (" + getPlate() + ")";
     }
 }

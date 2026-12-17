@@ -21,6 +21,12 @@ public class Pozycja {
             this.y += dy / odleglosc * krok;
         }
     }
+    public double getX(){
+        return x;
+    }
+    public  double getY(){
+        return y;
+    }
     String getPozycja(){
         return "(" + x + ", " + y + ")";
     }
