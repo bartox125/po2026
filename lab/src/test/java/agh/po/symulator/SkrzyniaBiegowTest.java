@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SkrzyniaBiegowTest {
 
     private static SkrzyniaBiegow skrzynia(int iloscBiegow) {
-        return new SkrzyniaBiegow("BMW", "ZF 8HP", iloscBiegow, new Sprzeglo("Sachs", "SRE 240"));
+        return new SkrzyniaBiegow("BMW ZF 8HP", 90, 9000, iloscBiegow, new Sprzeglo("Sachs SRE 240", 8, 1200));
     }
 
     // ===== zwiekszBieg =====

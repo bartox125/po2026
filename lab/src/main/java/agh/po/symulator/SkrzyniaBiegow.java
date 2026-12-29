@@ -6,8 +6,8 @@ public class SkrzyniaBiegow extends Komponent{
     int przelozenie;
     public Sprzeglo sprzeglo;
 
-    public SkrzyniaBiegow(String producent, String model, int iloscBiegow,Sprzeglo sprzeglo) {
-        super(producent, model);
+    public SkrzyniaBiegow(String nazwa, int waga, double cena, int iloscBiegow, Sprzeglo sprzeglo) {
+        super(nazwa, waga, cena);
         this.iloscBiegow = Math.max(1, iloscBiegow);
         this.przelozenie=0;
         this.aktualnyBieg = 0;
@@ -45,6 +45,6 @@ public class SkrzyniaBiegow extends Komponent{
 
     @Override
     public String toString() {
-        return "Skrzynia " + producent + " " + model + ": bieg " + aktualnyBieg + "/" + iloscBiegow;
+        return "Skrzynia " + nazwa + ": bieg " + aktualnyBieg + "/" + iloscBiegow;
     }
 }

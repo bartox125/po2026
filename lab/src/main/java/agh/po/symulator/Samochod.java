@@ -56,10 +56,10 @@ public class Samochod extends Thread{
     public void zmniejszBieg() throws SprzegloException {
         skrzynia.zmniejszBieg(); notifyListeners();
     }
-    public void zwiekszObroty()  {
+    public void zwiekszObroty() throws SilnikException {
         silnik.zwiekszObroty();  notifyListeners();
     }
-    public void zmniejszObroty() {
+    public void zmniejszObroty() throws SilnikException {
         silnik.zmniejszObroty(); notifyListeners();
     }
     public void wcisnijSprzeglo() {
@@ -94,12 +94,12 @@ public class Samochod extends Thread{
     public String getModel(){
         return model;
     }
-    public String getEngineState(){
+    public boolean getEngineState(){
         if(silnik.getObroty()==0){
-            return "wyłączony";
+            return false;
         }
         else {
-            return "włączony";
+            return true;
         }
     }
     public String getPlate(){

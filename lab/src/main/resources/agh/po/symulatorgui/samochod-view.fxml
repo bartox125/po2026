@@ -36,7 +36,7 @@
             <padding><Insets top="6" right="8" bottom="6" left="8"/></padding>
             <Label text="Samochód:"/>
             <ComboBox fx:id="carComboBox" prefWidth="220" promptText="wybierz samochód"/>
-            <Button fx:id="addCarButton" text="Dodaj nowy"/>
+            <Button fx:id="addCarButton" text="Dodaj nowy" onAction="#onAddCarButton"/>
             <Button fx:id="removeCarButton" text="Usuń"/>
         </HBox>
     </top>
@@ -59,7 +59,7 @@
                             <TextField fx:id="modelTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
                             <Label text="Nr rejestracyjny" GridPane.rowIndex="1" GridPane.columnIndex="0" />
                             <TextField fx:id="registrationTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Waga [kg]" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <Label text="Waga" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                             <TextField fx:id="weightTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="false"/>
                             <Label text="Prędkość [km/h]" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                             <TextField fx:id="speedTextField" editable="false" GridPane.rowIndex="3" GridPane.columnIndex="1" />
@@ -81,14 +81,16 @@
                                 <ColumnConstraints minWidth="110"/>
                                 <ColumnConstraints hgrow="ALWAYS"/>
                             </columnConstraints>
-                            <Label text="Producent" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                            <TextField fx:id="gearboxProducerTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Model" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                            <TextField fx:id="gearboxModelTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Liczba biegów" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                            <TextField fx:id="gearCountTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Aktualny bieg" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                            <TextField fx:id="gearTextField" editable="false" text="0" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                            <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="gearboxNameTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Cena" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="gearboxPriceTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Waga" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="gearboxWeightTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Liczba biegów" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="gearCountTextField" GridPane.rowIndex="3" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Aktualny bieg" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="gearTextField" editable="false" text="0" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
                         </GridPane>
                         <HBox spacing="6">
                             <Button fx:id="gearUpButton" text="Zwiększ bieg" onAction="#onGearUpButton"/>
@@ -105,14 +107,16 @@
                                 <ColumnConstraints minWidth="110"/>
                                 <ColumnConstraints hgrow="ALWAYS"/>
                             </columnConstraints>
-                            <Label text="Producent" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                            <TextField fx:id="engineProducerTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Model" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                            <TextField fx:id="engineModelTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Max obroty" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                            <TextField fx:id="maxRpmTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Obroty [rpm]" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                            <TextField fx:id="rpmTextField" editable="false" text="0" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+                            <Label text="Nazwa" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="engineNameTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Cena" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="enginePriceTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Waga" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="engineWeightTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Max obroty" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="maxRpmTextField" GridPane.rowIndex="3" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Obroty [rpm]" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="rpmTextField" editable="false" text="0" GridPane.rowIndex="4" GridPane.columnIndex="1" />
                         </GridPane>
                         <HBox spacing="6">
                             <Button fx:id="throttleUpButton" text="Dodaj gazu" onAction="#onThrottleUpButton"/>
@@ -129,12 +133,14 @@
                                 <ColumnConstraints minWidth="110"/>
                                 <ColumnConstraints hgrow="ALWAYS"/>
                             </columnConstraints>
-                            <Label text="Producent" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                            <TextField fx:id="clutchProducerTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Model" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                            <TextField fx:id="clutchModelTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
-                            <Label text="Stan" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                            <TextField fx:id="clutchStateTextField" editable="false" text="zwolnione" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                            <Label text="Nazwa" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="clutchNameTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Cena" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="clutchPriceTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Waga" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="clutchWeightTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" editable="false"/>
+                            <Label text="Stan" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="clutchStateTextField" editable="false" text="zwolnione" GridPane.rowIndex="3" GridPane.columnIndex="1" />
                         </GridPane>
                         <HBox spacing="6">
                             <Button fx:id="clutchPressButton" text="Wciśnij" onAction="#onClutchPressButton"/>
@@ -152,7 +158,7 @@
             <padding><Insets top="4" right="4" bottom="4" left="4"/></padding>
             <Label text="Mapa" style="-fx-font-weight: bold;"/>
             <Pane fx:id="mapPane" VBox.vgrow="ALWAYS" style="-fx-background-color: lightgreen; -fx-border-color: #5a9e5a;">
-                <ImageView fx:id="carImageView" layoutX="20" layoutY="20" fitWidth="40" fitHeight="28" preserveRatio="true">
+                <ImageView fx:id="carImageView" layoutX="0" layoutY="0" fitWidth="40" fitHeight="28" preserveRatio="true">
                     <Image url="@/images/car.png"/>
                 </ImageView>
             </Pane>

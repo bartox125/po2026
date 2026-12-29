@@ -2,13 +2,31 @@
 
 <?import java.lang.*?>
 <?import java.util.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="agh.po.symulatorgui.DodajSamochodController" hgap="8" vgap="8">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+    <Label text="Nazwa" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+    <TextField fx:id="nameTextField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-</AnchorPane>
+    <Label text="Nr rejestracyjny" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+    <TextField fx:id="registrationTextField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+    <Label text="Waga [kg]" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+    <TextField fx:id="weightTextField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+    <Label text="Silnik" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="engineComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+    <Label text="Liczba biegów" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="gearCountComboBox" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+    <HBox spacing="8" GridPane.rowIndex="5" GridPane.columnIndex="1">
+        <Button fx:id="confirmButton" text="Dodaj" onAction="#onConfirmButton"/>
+        <Button fx:id="cancelButton" text="Anuluj" onAction="#onCancelButton"/>
+    </HBox>
+</GridPane>
+

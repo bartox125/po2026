@@ -6,14 +6,28 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class SamochodController implements SamochodListener {
+    @FXML private TextField clutchPriceTextField;
+    @FXML private TextField clutchWeightTextField;
+    @FXML private TextField clutchNameTextField;
+    @FXML private TextField engineWeightTextField;
+    @FXML private TextField enginePriceTextField;
+    @FXML private TextField engineNameTextField;
+    @FXML private TextField gearboxWeightTextField;
+    @FXML private TextField gearboxPriceTextField;
+    @FXML private TextField gearboxNameTextField;
     @FXML private ComboBox<Samochod> carComboBox;
     @FXML private Button addCarButton;
     @FXML private Button removeCarButton;
@@ -44,25 +58,25 @@ public class SamochodController implements SamochodListener {
     @FXML private Pane mapPane;
     @FXML private ImageView carImageView;
 
-    private Silnik silnik1 = new Silnik("BMW", "N57", 7000);
-    private Sprzeglo sprzeglo1 = new Sprzeglo("Sachs", "SRE 240");
-    private SkrzyniaBiegow skrzynia1 = new SkrzyniaBiegow("BMW", "ZF 8HP", 8, sprzeglo1);
+    private Silnik silnik1 = new Silnik("BMW", 700, 50000,7000);
+    private Sprzeglo sprzeglo1 = new Sprzeglo("Sachs SRE 240", 8, 1200);
+    private SkrzyniaBiegow skrzynia1 = new SkrzyniaBiegow("BMW ZF 8HP", 90, 9000, 8, sprzeglo1);
     private Pozycja pozycja1 = new Pozycja(0,0);
 
     private Samochod samochod1 = new Samochod(
             "BMW", silnik1, skrzynia1, pozycja1, "KRA219CV", 2300);
 
-    private Silnik silnik2 = new Silnik("Audi", "2.0 TFSI", 6500);
-    private Sprzeglo sprzeglo2 = new Sprzeglo("LUK", "RepSet");
-    private SkrzyniaBiegow skrzynia2 = new SkrzyniaBiegow("Audi", "S tronic", 7, sprzeglo2);
+    private Silnik silnik2 = new Silnik("Audi", 650, 40000, 6500);
+    private Sprzeglo sprzeglo2 = new Sprzeglo("LUK RepSet", 7, 1000);
+    private SkrzyniaBiegow skrzynia2 = new SkrzyniaBiegow("Audi S tronic", 85, 8500, 7, sprzeglo2);
     private Pozycja pozycja2 = new Pozycja(0,0);
 
     private Samochod samochod2 = new Samochod(
             "AUDI", silnik2, skrzynia2, pozycja2, "KR458AB", 1800);
 
-    private Silnik silnik3 = new Silnik("Volkswagen", "2.0 TDI", 5000);
-    private Sprzeglo sprzeglo3 = new Sprzeglo("Valeo", "Kit 4P");
-    private SkrzyniaBiegow skrzynia3 = new SkrzyniaBiegow("Volkswagen", "Manual", 6, sprzeglo3);
+    private Silnik silnik3 = new Silnik("Volkswagen", 900, 35000, 5000);
+    private Sprzeglo sprzeglo3 = new Sprzeglo("Valeo Kit 4P", 9, 900);
+    private SkrzyniaBiegow skrzynia3 = new SkrzyniaBiegow("Volkswagen Manual", 50, 4000, 6, sprzeglo3);
     private Pozycja pozycja3 = new Pozycja(0,0);
 
     private Samochod samochod3 = new Samochod(
@@ -85,8 +99,13 @@ public class SamochodController implements SamochodListener {
     @FXML
     public void initialize(){
         mapPane.setOnMouseClicked(event -> {
-            Pozycja cel = new Pozycja(event.getX(), event.getY());
-            samochod.jedzDo(cel);
+            if(samochod.getEngineState()){
+                Pozycja cel = new Pozycja(event.getX(), event.getY());
+                samochod.jedzDo(cel);
+            }
+            else {
+                pokazBlad("Samochód musi być włączony by jechać");
+            }
         });
 
         samochody.add(samochod1);
@@ -133,15 +152,24 @@ public class SamochodController implements SamochodListener {
     }
 
     @FXML
-    private void onThrottleUpButton(ActionEvent actionEvent) {
-        samochod.zwiekszObroty();
-        System.out.println(samochod.silnik.getObroty());
+    private void onThrottleUpButton(ActionEvent actionEvent) throws SilnikException {
+       try{
+           samochod.zwiekszObroty();
+           System.out.println(samochod.silnik.getObroty());
+       }catch (Exception e){
+           pokazBlad(e.getMessage());
+       }
     }
 
     @FXML
-    private void onThrottleDownButton(ActionEvent actionEvent) {
-        samochod.zmniejszObroty();
-        System.out.println(samochod.silnik.getObroty());
+    private void onThrottleDownButton(ActionEvent actionEvent) throws SilnikException {
+        try {
+            samochod.zmniejszObroty();
+            System.out.println(samochod.silnik.getObroty());
+        }catch (Exception e){
+            pokazBlad(e.getMessage());
+        }
+
     }
 
     @FXML
@@ -153,6 +181,34 @@ public class SamochodController implements SamochodListener {
     private void onClutchReleaseButton(ActionEvent actionEvent) {
         samochod.zwolnijSprzeglo();
     }
+
+    @FXML
+    private void onAddCarButton() throws IOException {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("dodaj-samochod-view.fxml"));
+        Stage stage = new Stage();
+        stage.setScene(new Scene(loader.load()));
+        stage.setTitle("Dodaj nowy samochód");
+        DodajSamochodController ctrl = loader.getController();
+        ctrl.setMainController(this);
+        stage.show();
+    }
+
+    public void dodajSamochod(Samochod nowy) {
+        samochody.add(nowy);
+        carComboBox.getSelectionModel().select(nowy);
+        ustawAktywny(nowy);
+    }
+
+    public boolean czyRejestracjaZajeta(String rejestracja) {
+        for (Samochod s : samochody) {
+            if (s.getPlate().equalsIgnoreCase(rejestracja)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 
     private void pokazBlad(String wiadomosc){
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -168,17 +224,25 @@ public class SamochodController implements SamochodListener {
         modelTextField.setText(samochod.getModel());
         registrationTextField.setText(samochod.getPlate());
         weightTextField.setText(String.valueOf(samochod.getWeight()));
-        carStateTextField.setText(samochod.getEngineState());
+        if (samochod.getEngineState()){
+            carStateTextField.setText("włączony");
+        }
+        else {
+            carStateTextField.setText("wyłączony");
+        }
         rpmTextField.setText(String.valueOf(samochod.silnik.getObroty()));
         maxRpmTextField.setText(String.valueOf(samochod.silnik.getMaxObroty()));
-        gearboxModelTextField.setText(samochod.skrzynia.getModel());
-        gearboxProducerTextField.setText(samochod.skrzynia.getProducent());
+        gearboxNameTextField.setText(samochod.skrzynia.getNazwa());
+        gearboxPriceTextField.setText(String.valueOf(samochod.skrzynia.getCena()));
+        gearboxWeightTextField.setText(String.valueOf(samochod.skrzynia.getWaga()));
         gearCountTextField.setText(String.valueOf(samochod.skrzynia.getIloscBiegow()));
         gearTextField.setText(String.valueOf(samochod.skrzynia.getBieg()));
-        engineModelTextField.setText(samochod.silnik.getModel());
-        engineProducerTextField.setText(samochod.silnik.getProducent());
-        clutchModelTextField.setText(samochod.skrzynia.sprzeglo.getModel());
-        clutchProducerTextField.setText(samochod.skrzynia.sprzeglo.getProducent());
+        engineNameTextField.setText(samochod.silnik.getNazwa());
+        enginePriceTextField.setText(String.valueOf(samochod.silnik.getCena()));
+        engineWeightTextField.setText(String.valueOf(samochod.silnik.getWaga()));
+        clutchNameTextField.setText(samochod.skrzynia.sprzeglo.getNazwa());
+        clutchPriceTextField.setText(String.valueOf(samochod.skrzynia.sprzeglo.getCena()));
+        clutchWeightTextField.setText(String.valueOf(samochod.skrzynia.sprzeglo.getWaga()));
         clutchStateTextField.setText(samochod.skrzynia.sprzeglo.getStanSprzegla());
         carImageView.setTranslateX(samochod.getPozycja().getX());
         carImageView.setTranslateY(samochod.getPozycja().getY());

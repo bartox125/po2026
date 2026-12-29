@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SilnikTest {
 
     private static Silnik silnik(int maxObroty) {
-        return new Silnik("BMW", "N57", maxObroty);
+        return new Silnik("BMW", 700, 50000, maxObroty);
     }
 
     @Test
@@ -16,22 +16,22 @@ class SilnikTest {
 
         s.uruchom();
 
-        assertEquals(1000, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
     }
 
     @Test
-    void uruchomPoZatrzymaniuPonownieUstawia1000() {
+    void uruchomPoZatrzymaniuPonownieUstawiaObrotyJalowe() {
         Silnik s = silnik(7000);
         s.uruchom();
         s.zatrzymaj();
 
         s.uruchom();
 
-        assertEquals(1000, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
     }
 
     @Test
-    void uruchomNaPracujacymSilnikuWracaDo1000() {
+    void uruchomNaPracujacymSilnikuWracaDoObrotowJalowych() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
         s.zwiekszObroty();
@@ -39,7 +39,7 @@ class SilnikTest {
 
         s.uruchom();
 
-        assertEquals(1000, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
     }
 
     @Test
@@ -53,7 +53,7 @@ class SilnikTest {
     }
 
     @Test
-    void zatrzymajPrzyWysokichObrotachZerujeObroty() {
+    void zatrzymajPrzyWysokichObrotachZerujeObroty() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
         for (int i = 0; i < 10; i++) {
@@ -75,17 +75,17 @@ class SilnikTest {
     }
 
     @Test
-    void zwiekszObrotyDodaje100() {
+    void zwiekszObrotyDodaje100() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
 
         s.zwiekszObroty();
 
-        assertEquals(1100, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE + 100, s.obroty);
     }
 
     @Test
-    void zwiekszObrotyKilkaRazySumujeSie() {
+    void zwiekszObrotyKilkaRazySumujeSie() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
 
@@ -93,21 +93,21 @@ class SilnikTest {
             s.zwiekszObroty();
         }
 
-        assertEquals(1500, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE + 500, s.obroty);
     }
 
     @Test
-    void zwiekszObrotyNiePrzekraczaMaksimum() {
-        Silnik s = silnik(1050);
+    void zwiekszObrotyNiePrzekraczaMaksimum() throws SilnikException {
+        Silnik s = silnik(Silnik.OBROTY_JALOWE + 50);
         s.uruchom();
 
         s.zwiekszObroty();
 
-        assertEquals(1000, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
     }
 
     @Test
-    void zmniejszObrotyOdejmuje100() {
+    void zmniejszObrotyOdejmuje100() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
         s.zwiekszObroty();
@@ -115,11 +115,11 @@ class SilnikTest {
 
         s.zmniejszObroty();
 
-        assertEquals(1100, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE + 100, s.obroty);
     }
 
     @Test
-    void zmniejszObrotyNaBieguJalowymNicNieZmienia() {
+    void zmniejszObrotyNaBieguJalowymNicNieZmienia() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
 
@@ -129,7 +129,7 @@ class SilnikTest {
     }
 
     @Test
-    void zmniejszObrotyNaZatrzymanymSilnikuZostawiaZero() {
+    void zmniejszObrotyNaZatrzymanymSilnikuZostawiaZero() throws SilnikException {
         Silnik s = silnik(7000);
 
         s.zmniejszObroty();
@@ -138,7 +138,7 @@ class SilnikTest {
     }
 
     @Test
-    void zmniejszObrotyNieSchodziPonizejObrotowJalowych() {
+    void zmniejszObrotyNieSchodziPonizejObrotowJalowych() throws SilnikException {
         Silnik s = silnik(7000);
         s.uruchom();
         for (int i = 0; i < 5; i++) {
@@ -153,7 +153,7 @@ class SilnikTest {
     }
 
     @Test
-    void getObrotyZwracaAktualneObroty() {
+    void getObrotyZwracaAktualneObroty() throws SilnikException {
         Silnik s = silnik(7000);
         assertEquals(0, s.getObroty());
 
