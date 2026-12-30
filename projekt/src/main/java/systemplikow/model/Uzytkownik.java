@@ -25,6 +25,9 @@ public class Uzytkownik {
         if (login.contains("/")) {
             throw new IllegalArgumentException("Login nie może zawierać znaku '/'.");
         }
+        if (login.equals(".") || login.equals("..")) {
+            throw new IllegalArgumentException("Loginy \".\" i \"..\" są zarezerwowane.");
+        }
         Objects.requireNonNull(haslo, "haslo");
         Objects.requireNonNull(rola, "rola");
 

@@ -87,6 +87,7 @@ class SystemPlikowTest {
         assertEquals("/", korzen.getNazwa());
         assertEquals("root", korzen.getWlasciciel().getLogin());
         assertTrue(korzen.getWlasciciel().czyAdministrator());
+        assertFalse(korzen.getWlasciciel().sprawdzHaslo(""));
         assertSame(korzen, getBiezacyKatalog(system));
         assertNull(getZalogowany(system));
 
@@ -159,6 +160,28 @@ class SystemPlikowTest {
         assertEquals("/home/ola", domOla.getSciezka());
         assertEquals("rwxr-x", domOla.getPrawa().toString());
         assertSame(domOla, wywolajZnajdzKatalogDomowy(system, ola));
+    }
+
+    @Test
+    void utworzKatalogDomowyPrzypisujeWlascicielaGdyKatalogJuzIstnialIRzucaBladDlaPliku() throws Throwable {
+        RejestrUzytkownikow rejestr = new RejestrUzytkownikow();
+        Uzytkownik root = new Uzytkownik("root", "admin", RolaUzytkownika.ADMINISTRATOR);
+        rejestr.dodaj(root);
+        SystemPlikow system = nowySystem(rejestr);
+        Katalog korzen = getKorzen(system);
+        Katalog home = (Katalog) korzen.znajdzDziecko("home");
+
+        Katalog wczesniejszy = new Katalog("ola", root);
+        home.dodajDziecko(wczesniejszy);
+
+        Uzytkownik ola = new Uzytkownik("ola", "haslo", RolaUzytkownika.UZYTKOWNIK);
+        Katalog domOla = wywolajUtworzKatalogDomowy(system, ola);
+        assertSame(wczesniejszy, domOla);
+        assertSame(ola, domOla.getWlasciciel());
+
+        home.dodajDziecko(new Plik("kasia", root, "plik"));
+        Uzytkownik kasia = new Uzytkownik("kasia", "haslo", RolaUzytkownika.UZYTKOWNIK);
+        assertThrows(BladOperacjiException.class, () -> wywolajUtworzKatalogDomowy(system, kasia));
     }
 
     @Test

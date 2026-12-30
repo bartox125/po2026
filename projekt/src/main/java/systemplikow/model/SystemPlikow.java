@@ -9,6 +9,7 @@ import systemplikow.wyjatki.BrakUprawnienException;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Fasada symulatora systemu plików (D1, D2). Łączy drzewo węzłów, sesję i rejestr użytkowników
@@ -47,6 +48,11 @@ public class SystemPlikow {
         this.zalogowany = null;
     }
 
+    /**
+     * TODO (B3): po zarejestrowaniu pierwszego administratora {@code root} należy ustawić go jako właściciela
+     * {@code korzen} oraz {@code /home} ({@code setWlasciciel(root)}), aby zastąpić tymczasowy obiekt z konstruktora
+     * i zachować spójność referencji (D13), a następnie wywołać {@link #utworzKatalogDomowy(Uzytkownik)}.
+     */
     public Uzytkownik zainicjujAdministratora(String haslo) throws BrakUprawnienException, BladOperacjiException {
         throw new UnsupportedOperationException();
     }
@@ -145,7 +151,11 @@ public class SystemPlikow {
     private Katalog utworzKatalogDomowy(Uzytkownik uzytkownik) throws BladOperacjiException {
         Objects.requireNonNull(uzytkownik, "uzytkownik");
         Katalog home = znajdzLubUtworzKatalogHome(korzen);
-        return znajdzLubUtworzKatalogUzytkownika(home, uzytkownik);
+        Katalog domowy = znajdzLubUtworzKatalogUzytkownika(home, uzytkownik);
+        // Gdy katalog istniał wcześniej (np. utworzony przez administratora przed założeniem konta),
+        // jego właścicielem musi zostać nowy użytkownik (D19, sekwencja utworz-konto).
+        domowy.setWlasciciel(uzytkownik);
+        return domowy;
     }
 
     private Katalog znajdzKatalogDomowy(Uzytkownik uzytkownik) {
@@ -184,9 +194,14 @@ public class SystemPlikow {
             throws BladOperacjiException {
         WezelSystemuPlikow istniejacy = home.znajdzDziecko(uzytkownik.getLogin());
         if (istniejacy == null) {
-            Katalog domowy = new Katalog(uzytkownik.getLogin(), uzytkownik);
-            home.dodajDziecko(domowy);
-            return domowy;
+            try {
+                Katalog domowy = new Katalog(uzytkownik.getLogin(), uzytkownik);
+                home.dodajDziecko(domowy);
+                return domowy;
+            } catch (IllegalArgumentException e) {
+                throw new BladOperacjiException(
+                        "Nie można utworzyć katalogu domowego dla loginu '" + uzytkownik.getLogin() + "'.", e);
+            }
         }
         if (!(istniejacy instanceof Katalog domowy)) {
             throw new BladOperacjiException(
@@ -196,6 +211,11 @@ public class SystemPlikow {
         return domowy;
     }
 
+    /**
+     * Zwraca konto {@code root} z rejestru, a przy pustym rejestrze (przed {@link #zainicjujAdministratora})
+     * tymczasowego administratora z losowym hasłem, którego {@code zainicjujAdministratora} (B3) zastąpi
+     * prawdziwym obiektem {@code root} na {@code korzen} i {@code /home} (D13, D16).
+     */
     private Uzytkownik wlascicielRoot() {
         Uzytkownik root = rejestr.znajdz(LOGIN_ROOT);
         if (root != null) {
@@ -204,6 +224,6 @@ public class SystemPlikow {
         if (korzen != null && LOGIN_ROOT.equals(korzen.getWlasciciel().getLogin())) {
             return korzen.getWlasciciel();
         }
-        return new Uzytkownik(LOGIN_ROOT, "", RolaUzytkownika.ADMINISTRATOR);
+        return new Uzytkownik(LOGIN_ROOT, UUID.randomUUID().toString(), RolaUzytkownika.ADMINISTRATOR);
     }
 }
