@@ -22,7 +22,7 @@ public class KontrolaDostepu {
             throw  new BrakUprawnienException("Brak uprawnienia " + p + " do \"" + w.getSciezka() + "\".");
         }
     }
-    void wymagajWlascicielaLubAdministratora(Uzytkownik u, WezelSystemuPlikow w) throws BrakUprawnienException{
+    public void wymagajWlascicielaLubAdministratora(Uzytkownik u, WezelSystemuPlikow w) throws BrakUprawnienException{
         Objects.requireNonNull(u,"u");
         Objects.requireNonNull(w,"w");
 
@@ -30,10 +30,10 @@ public class KontrolaDostepu {
             throw new BrakUprawnienException( "Tylko właściciel lub administrator może to zrobić z \"" + w.getSciezka() + "\".");
         }
     }
-    void wymagajAdministratora(Uzytkownik u) throws BrakUprawnienException{
+    public void wymagajAdministratora(Uzytkownik u) throws BrakUprawnienException{
         Objects.requireNonNull(u,"u");
         if(!u.czyAdministrator()){
-            throw new BrakUprawnienException("Ta operacja wymaga uprawnień administartora!");
+            throw new BrakUprawnienException("Ta operacja wymaga uprawnień administatora!");
         }
     }
 }
