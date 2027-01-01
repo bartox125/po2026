@@ -1,6 +1,6 @@
-package symulator;
+package agh.po.symulator;
 
-public class Sprzeglo extends Komponent{
+public class Sprzeglo extends Komponent {
     boolean stanSprzegla;
 
     public Sprzeglo(String producent, String model) {
@@ -8,11 +8,20 @@ public class Sprzeglo extends Komponent{
         this.stanSprzegla = false;
     }
 
-    void wcisnij(){
+    public void wcisnij(){
         stanSprzegla=true;
     }
-    void zwolnij(){
+    public void zwolnij(){
         stanSprzegla=false;
+    }
+
+    public String getStanSprzegla(){
+        if (stanSprzegla){
+            return "wciśnięte";
+        }
+        else {
+            return "zwolnione";
+        }
     }
 
     @Override

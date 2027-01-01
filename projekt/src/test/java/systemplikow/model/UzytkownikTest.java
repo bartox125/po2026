@@ -75,6 +75,8 @@ class UzytkownikTest {
         assertThrows(IllegalArgumentException.class, () -> new Uzytkownik("", "haslo", RolaUzytkownika.UZYTKOWNIK));
         assertThrows(IllegalArgumentException.class, () -> new Uzytkownik("   ", "haslo", RolaUzytkownika.UZYTKOWNIK));
         assertThrows(IllegalArgumentException.class, () -> new Uzytkownik("jan/kowalski", "haslo", RolaUzytkownika.UZYTKOWNIK));
+        assertThrows(IllegalArgumentException.class, () -> new Uzytkownik(".", "haslo", RolaUzytkownika.UZYTKOWNIK));
+        assertThrows(IllegalArgumentException.class, () -> new Uzytkownik("..", "haslo", RolaUzytkownika.UZYTKOWNIK));
 
         Uzytkownik uzytkownik = new Uzytkownik("jan", "haslo", RolaUzytkownika.UZYTKOWNIK);
         assertThrows(NullPointerException.class, () -> uzytkownik.ustawHaslo(null));

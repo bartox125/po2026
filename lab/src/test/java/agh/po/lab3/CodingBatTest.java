@@ -3,19 +3,22 @@ package agh.po.lab3;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 public class CodingBatTest {
 
     private CodingBat codingBat = new CodingBat();
 
-    @org.junit.Test
+    @Test
     public void missingChar() {
         assertEquals("ktten", codingBat.missingChar("kitten",1));
         assertEquals("jaa", codingBat.missingChar("java",2));
         assertEquals("itten", codingBat.missingChar("kitten",0));
     }
 
-    @org.junit.Test
+    @Test
     public void monkeyTrouble() {
         assertEquals(true,codingBat.monkeyTrouble(true,true));
         assertEquals(true,codingBat.monkeyTrouble(false,false));
@@ -23,14 +26,14 @@ public class CodingBatTest {
         assertEquals(false,codingBat.monkeyTrouble(false,true));
     }
 
-    @org.junit.Test
+    @Test
     public void countEvens() {
         assertEquals(2,codingBat.countEvens(new int[]{2,1,3,4}));
         assertEquals(4,codingBat.countEvens(new int[]{0,0,0,0}));
         assertEquals(0,codingBat.countEvens(new int[]{1,5,211,9}));
     }
 
-    @org.junit.Test
+    @Test
     public void right2() {
         assertEquals("elHot", codingBat.right2("Hotel"));
         assertEquals("vaja", codingBat.right2("java"));
@@ -38,7 +41,7 @@ public class CodingBatTest {
         assertEquals("561234", codingBat.right2("123456"));
     }
 
-    @org.junit.Test
+    @Test
     public  void mapAB(){
         assertEquals(
                 Map.of("c", "cake"),
@@ -54,7 +57,7 @@ public class CodingBatTest {
         );
     }
 
-    @org.junit.Test
+    @Test
     public void wordCount(){
         assertEquals(Map.of("a",2,"b",1),codingBat.wordCount(new String[]{"a","b","a"}));
         assertEquals(Map.of(), codingBat.wordCount(new String[]{}));
