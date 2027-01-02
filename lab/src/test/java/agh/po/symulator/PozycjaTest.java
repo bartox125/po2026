@@ -9,10 +9,7 @@ class PozycjaTest {
     private static final double DELTA = 1e-9;
 
     private static Pozycja pozycja(double x, double y) {
-        Pozycja p = new Pozycja(0,0);
-        p.x = x;
-        p.y = y;
-        return p;
+        return new Pozycja(x, y);
     }
 
     @Test
@@ -21,8 +18,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, 10.0, pozycja(30, 40));
 
-        assertEquals(6.0, p.x, DELTA);
-        assertEquals(8.0, p.y, DELTA);
+        assertEquals(6.0, p.getX(), DELTA);
+        assertEquals(8.0, p.getY(), DELTA);
     }
 
     @Test
@@ -31,8 +28,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, 100.0, pozycja(3, 4));
 
-        assertEquals(3.0, p.x, DELTA);
-        assertEquals(4.0, p.y, DELTA);
+        assertEquals(3.0, p.getX(), DELTA);
+        assertEquals(4.0, p.getY(), DELTA);
     }
 
     @Test
@@ -41,8 +38,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, 0.0, pozycja(30, 40));
 
-        assertEquals(1.0, p.x, DELTA);
-        assertEquals(2.0, p.y, DELTA);
+        assertEquals(1.0, p.getX(), DELTA);
+        assertEquals(2.0, p.getY(), DELTA);
     }
 
     @Test
@@ -51,8 +48,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, 5.0, pozycja(-30, -40));
 
-        assertEquals(-3.0, p.x, DELTA);
-        assertEquals(-4.0, p.y, DELTA);
+        assertEquals(-3.0, p.getX(), DELTA);
+        assertEquals(-4.0, p.getY(), DELTA);
     }
 
     @Test
@@ -61,8 +58,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, 10.0, pozycja(3, 4));
 
-        assertEquals(3.0, p.x, DELTA);
-        assertEquals(4.0, p.y, DELTA);
+        assertEquals(3.0, p.getX(), DELTA);
+        assertEquals(4.0, p.getY(), DELTA);
     }
 
     @Test
@@ -71,8 +68,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, -10.0, pozycja(30, 40));
 
-        assertEquals(0.0, p.x, DELTA);
-        assertEquals(0.0, p.y, DELTA);
+        assertEquals(0.0, p.getX(), DELTA);
+        assertEquals(0.0, p.getY(), DELTA);
     }
 
     @Test
@@ -81,8 +78,8 @@ class PozycjaTest {
 
         p.przemiesc(1.0, -10.0, pozycja(3, 4));
 
-        assertEquals(3.0, p.x, DELTA);
-        assertEquals(4.0, p.y, DELTA);
+        assertEquals(3.0, p.getX(), DELTA);
+        assertEquals(4.0, p.getY(), DELTA);
     }
 
     @Test

@@ -1,8 +1,8 @@
 package agh.po.symulator;
 
 public class Pozycja {
-    double x;
-    double y;
+    private double x;
+    private double y;
 
     public Pozycja(double x, double y){
         this.x=x;

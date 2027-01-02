@@ -1,9 +1,9 @@
 package agh.po.symulator;
 
 public abstract class Komponent {
-    String nazwa;
-    int waga;
-    double cena;
+    private String nazwa;
+    private int waga;
+    private double cena;
 
     public Komponent(String nazwa, int waga, double cena) {
         this.nazwa = nazwa;

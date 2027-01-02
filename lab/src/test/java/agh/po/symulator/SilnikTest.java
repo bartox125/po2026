@@ -16,7 +16,7 @@ class SilnikTest {
 
         s.uruchom();
 
-        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.getObroty());
     }
 
     @Test
@@ -27,7 +27,7 @@ class SilnikTest {
 
         s.uruchom();
 
-        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.getObroty());
     }
 
     @Test
@@ -39,7 +39,7 @@ class SilnikTest {
 
         s.uruchom();
 
-        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.getObroty());
     }
 
     @Test
@@ -49,7 +49,7 @@ class SilnikTest {
 
         s.zatrzymaj();
 
-        assertEquals(0, s.obroty);
+        assertEquals(0, s.getObroty());
     }
 
     @Test
@@ -62,7 +62,7 @@ class SilnikTest {
 
         s.zatrzymaj();
 
-        assertEquals(0, s.obroty);
+        assertEquals(0, s.getObroty());
     }
 
     @Test
@@ -71,7 +71,7 @@ class SilnikTest {
 
         s.zatrzymaj();
 
-        assertEquals(0, s.obroty);
+        assertEquals(0, s.getObroty());
     }
 
     @Test
@@ -81,7 +81,7 @@ class SilnikTest {
 
         s.zwiekszObroty();
 
-        assertEquals(Silnik.OBROTY_JALOWE + 100, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE + 100, s.getObroty());
     }
 
     @Test
@@ -93,7 +93,7 @@ class SilnikTest {
             s.zwiekszObroty();
         }
 
-        assertEquals(Silnik.OBROTY_JALOWE + 500, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE + 500, s.getObroty());
     }
 
     @Test
@@ -103,7 +103,7 @@ class SilnikTest {
 
         s.zwiekszObroty();
 
-        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.getObroty());
     }
 
     @Test
@@ -115,7 +115,7 @@ class SilnikTest {
 
         s.zmniejszObroty();
 
-        assertEquals(Silnik.OBROTY_JALOWE + 100, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE + 100, s.getObroty());
     }
 
     @Test
@@ -125,16 +125,16 @@ class SilnikTest {
 
         s.zmniejszObroty();
 
-        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.getObroty());
     }
 
     @Test
-    void zmniejszObrotyNaZatrzymanymSilnikuZostawiaZero() throws SilnikException {
+    void zmniejszObrotyNaZatrzymanymSilnikuRzucaWyjatekIZostawiaZero() {
         Silnik s = silnik(7000);
 
-        s.zmniejszObroty();
+        assertThrows(SilnikException.class, s::zmniejszObroty);
 
-        assertEquals(0, s.obroty);
+        assertEquals(0, s.getObroty());
     }
 
     @Test
@@ -149,7 +149,7 @@ class SilnikTest {
             s.zmniejszObroty();
         }
 
-        assertEquals(Silnik.OBROTY_JALOWE, s.obroty);
+        assertEquals(Silnik.OBROTY_JALOWE, s.getObroty());
     }
 
     @Test

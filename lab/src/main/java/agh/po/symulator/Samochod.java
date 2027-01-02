@@ -4,14 +4,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Samochod extends Thread{
-    private static final double A = 0.01;
     private String model;
-    public Silnik silnik;
-    public SkrzyniaBiegow skrzynia;
+    private Silnik silnik;
+    private SkrzyniaBiegow skrzynia;
     private Pozycja pozycja;
     private int waga;
+    private int predkoscMax;
     private String numerRejestracyjny;
+    private boolean stanWlaczenia = false;
     private volatile Pozycja cel;
+
 
     private final List<SamochodListener> listeners = new ArrayList<>();
 
@@ -29,23 +31,25 @@ public class Samochod extends Thread{
         }
     }
 
-    public Samochod(String model,Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja pozycja, String rejestracja, int waga) {
+    public Samochod(String model,Silnik silnik, SkrzyniaBiegow skrzynia, Pozycja pozycja, String rejestracja, int waga, int predkoscMax) {
         this.model=model;
         this.silnik = silnik;
         this.skrzynia = skrzynia;
         this.pozycja = pozycja;
         this.numerRejestracyjny=rejestracja;
         this.waga=waga;
-
+        this.predkoscMax = Math.max(0, predkoscMax);
         setDaemon(true);
         start();
     }
 
     public void wlacz(){
+        stanWlaczenia = true;
         silnik.uruchom();
         notifyListeners();
     }
     public void wylacz(){
+        stanWlaczenia = false;
         silnik.zatrzymaj();
         skrzynia.zerujBieg();
         notifyListeners();
@@ -63,10 +67,10 @@ public class Samochod extends Thread{
         silnik.zmniejszObroty(); notifyListeners();
     }
     public void wcisnijSprzeglo() {
-        skrzynia.sprzeglo.wcisnij(); notifyListeners();
+        skrzynia.getSprzeglo().wcisnij(); notifyListeners();
     }
     public void zwolnijSprzeglo() {
-        skrzynia.sprzeglo.zwolnij(); notifyListeners();
+        skrzynia.getSprzeglo().zwolnij(); notifyListeners();
     }
     public  void jedzDo(Pozycja nowyCel){
         this.cel=nowyCel;
@@ -95,12 +99,7 @@ public class Samochod extends Thread{
         return model;
     }
     public boolean getEngineState(){
-        if(silnik.getObroty()==0){
-            return false;
-        }
-        else {
-            return true;
-        }
+        return stanWlaczenia;
     }
     public String getPlate(){
         return numerRejestracyjny;
@@ -108,15 +107,26 @@ public class Samochod extends Thread{
     public int getWeight(){
         return waga;
     }
+    public Silnik getSilnik(){
+        return silnik;
+    }
+    public SkrzyniaBiegow getSkrzynia(){
+        return skrzynia;
+    }
     public Pozycja getPozycja(){
         return pozycja;
     }
     public double getPredkosc(){
-        if (skrzynia.sprzeglo.stanSprzegla){
+        double przelozenie = skrzynia.getAktPrzelozenie();
+        if (skrzynia.getSprzeglo().czyWcisniete() || przelozenie==0){
             return 0;
         }
-        return A* silnik.getObroty()*skrzynia.getBieg();
+        return Math.min(silnik.getObroty()*0.03/przelozenie, predkoscMax);
     }
+    public int getPredkoscMax(){
+        return predkoscMax;
+    }
+
     @Override
     public String toString() {
         return getModel() + " (" + getPlate() + ")";

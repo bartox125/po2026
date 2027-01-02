@@ -18,13 +18,16 @@
     <Label text="Waga [kg]" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
     <TextField fx:id="weightTextField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-    <Label text="Silnik" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-    <ComboBox fx:id="engineComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    <Label text="Prędkość max [km/h]" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+    <TextField fx:id="maxSpeedTextField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-    <Label text="Liczba biegów" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-    <ComboBox fx:id="gearCountComboBox" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    <Label text="Silnik" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="engineComboBox" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-    <HBox spacing="8" GridPane.rowIndex="5" GridPane.columnIndex="1">
+    <Label text="Liczba biegów" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+    <ComboBox fx:id="gearCountComboBox" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+    <HBox spacing="8" GridPane.rowIndex="6" GridPane.columnIndex="1">
         <Button fx:id="confirmButton" text="Dodaj" onAction="#onConfirmButton"/>
         <Button fx:id="cancelButton" text="Anuluj" onAction="#onCancelButton"/>
     </HBox>

@@ -15,6 +15,7 @@ public class DodajSamochodController {
     @FXML private ComboBox<Integer> gearCountComboBox;
     @FXML private ComboBox<RodzajSilnika> engineComboBox;
     @FXML private TextField weightTextField;
+    @FXML private TextField maxSpeedTextField;
     @FXML private TextField registrationTextField;
     @FXML private TextField nameTextField;
     @FXML private Button confirmButton;
@@ -62,13 +63,25 @@ public class DodajSamochodController {
             pokazBlad("Waga musi być dodatnia");
             return;
         }
+
+        int predkoscMax;
+        try {
+            predkoscMax = Integer.parseInt(maxSpeedTextField.getText().trim());
+        } catch (NumberFormatException e) {
+            pokazBlad("Prędkość maksymalna musi być liczbą całkowitą");
+            return;
+        }
+        if (predkoscMax <= 0) {
+            pokazBlad("Prędkość maksymalna musi być dodatnia");
+            return;
+        }
         Silnik silnik = engineComboBox.getValue().utworz();
         Sprzeglo sprzeglo = new Sprzeglo("Sachs Standard", 8, 1000);
         SkrzyniaBiegow skrzynia = new SkrzyniaBiegow(
                 "ZF Manual", 50, 4000, gearCountComboBox.getValue(), sprzeglo);
 
         Samochod nowy = new Samochod(
-                nazwa, silnik, skrzynia, new Pozycja(0, 0), rejestracja, waga);
+                nazwa, silnik, skrzynia, new Pozycja(0, 0), rejestracja, waga, predkoscMax);
         mainController.dodajSamochod(nowy);
         zamknij();
     }

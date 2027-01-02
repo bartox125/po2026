@@ -15,23 +15,23 @@ class SkrzyniaBiegowTest {
     @Test
     void zwiekszBiegZWcisnietymSprzeglemZwiekszaBiegOJeden() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(8);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
 
         s.zwiekszBieg();
 
-        assertEquals(1, s.aktualnyBieg);
+        assertEquals(1, s.getBieg());
     }
 
     @Test
     void zwiekszBiegNaNajwyzszymBieguNicNieZmienia() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(2);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
         s.zwiekszBieg();
         s.zwiekszBieg();
 
         s.zwiekszBieg();
 
-        assertEquals(2, s.aktualnyBieg);
+        assertEquals(2, s.getBieg());
     }
 
     @Test
@@ -41,7 +41,7 @@ class SkrzyniaBiegowTest {
         SprzegloException e = assertThrows(SprzegloException.class, s::zwiekszBieg);
 
         assertEquals("Nie mozna zmienic biegu bez wcisnietego sprzegla", e.getMessage());
-        assertEquals(0, s.aktualnyBieg);
+        assertEquals(0, s.getBieg());
     }
 
     // ===== zmniejszBieg =====
@@ -49,35 +49,35 @@ class SkrzyniaBiegowTest {
     @Test
     void zmniejszBiegZWcisnietymSprzeglemZmniejszaBiegOJeden() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(8);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
         s.zwiekszBieg();
         s.zwiekszBieg();
 
         s.zmniejszBieg();
 
-        assertEquals(1, s.aktualnyBieg);
+        assertEquals(1, s.getBieg());
     }
 
     @Test
     void zmniejszBiegNaLuzieNicNieZmienia() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(8);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
 
         s.zmniejszBieg();
 
-        assertEquals(0, s.aktualnyBieg);
+        assertEquals(0, s.getBieg());
     }
 
     @Test
     void zmniejszBiegBezSprzeglaRzucaWyjatekIZostawiaBieg() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(8);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
         s.zwiekszBieg();
-        s.sprzeglo.zwolnij();
+        s.getSprzeglo().zwolnij();
 
         assertThrows(SprzegloException.class, s::zmniejszBieg);
 
-        assertEquals(1, s.aktualnyBieg);
+        assertEquals(1, s.getBieg());
     }
 
     // ===== zerujBieg =====
@@ -85,14 +85,14 @@ class SkrzyniaBiegowTest {
     @Test
     void zerujBiegUstawiaLuz() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(8);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
         s.zwiekszBieg();
         s.zwiekszBieg();
         s.zwiekszBieg();
 
         s.zerujBieg();
 
-        assertEquals(0, s.aktualnyBieg);
+        assertEquals(0, s.getBieg());
     }
 
     @Test
@@ -101,19 +101,19 @@ class SkrzyniaBiegowTest {
 
         s.zerujBieg();
 
-        assertEquals(0, s.aktualnyBieg);
+        assertEquals(0, s.getBieg());
     }
 
     @Test
     void zerujBiegDzialaBezWcisnietegoSprzegla() throws SprzegloException {
         SkrzyniaBiegow s = skrzynia(8);
-        s.sprzeglo.wcisnij();
+        s.getSprzeglo().wcisnij();
         s.zwiekszBieg();
         s.zwiekszBieg();
-        s.sprzeglo.zwolnij();
+        s.getSprzeglo().zwolnij();
 
         assertDoesNotThrow(s::zerujBieg);
 
-        assertEquals(0, s.aktualnyBieg);
+        assertEquals(0, s.getBieg());
     }
 }

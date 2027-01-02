@@ -64,7 +64,7 @@ public class SamochodController implements SamochodListener {
     private Pozycja pozycja1 = new Pozycja(0,0);
 
     private Samochod samochod1 = new Samochod(
-            "BMW", silnik1, skrzynia1, pozycja1, "KRA219CV", 2300);
+            "BMW", silnik1, skrzynia1, pozycja1, "KRA219CV", 2300, 250);
 
     private Silnik silnik2 = new Silnik("Audi", 650, 40000, 6500);
     private Sprzeglo sprzeglo2 = new Sprzeglo("LUK RepSet", 7, 1000);
@@ -72,7 +72,7 @@ public class SamochodController implements SamochodListener {
     private Pozycja pozycja2 = new Pozycja(0,0);
 
     private Samochod samochod2 = new Samochod(
-            "AUDI", silnik2, skrzynia2, pozycja2, "KR458AB", 1800);
+            "AUDI", silnik2, skrzynia2, pozycja2, "KR458AB", 1800, 240);
 
     private Silnik silnik3 = new Silnik("Volkswagen", 900, 35000, 5000);
     private Sprzeglo sprzeglo3 = new Sprzeglo("Valeo Kit 4P", 9, 900);
@@ -80,7 +80,7 @@ public class SamochodController implements SamochodListener {
     private Pozycja pozycja3 = new Pozycja(0,0);
 
     private Samochod samochod3 = new Samochod(
-            "Volkswagen", silnik3, skrzynia3, pozycja3, "KRA789CD", 1500);
+            "Volkswagen", silnik3, skrzynia3, pozycja3, "KRA789CD", 1500, 200);
 
     private ObservableList<Samochod> samochody = FXCollections.observableArrayList();
 
@@ -99,6 +99,9 @@ public class SamochodController implements SamochodListener {
     @FXML
     public void initialize(){
         mapPane.setOnMouseClicked(event -> {
+            if(samochod==null){
+                return;
+            }
             if(samochod.getEngineState()){
                 Pozycja cel = new Pozycja(event.getX(), event.getY());
                 samochod.jedzDo(cel);
@@ -122,21 +125,45 @@ public class SamochodController implements SamochodListener {
         ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
     }
     @FXML
+    private void onRemoveCarButton(){
+        if(samochod==null){
+            return;
+        }
+        Samochod usuwany = samochod;
+        samochody.remove(usuwany);
+        usuwany.interrupt();
+        carComboBox.getSelectionModel().selectFirst();
+        ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+    }
+
+    @FXML
     private void onStartButton(){
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         samochod.wlacz();
-        System.out.println(samochod.silnik.getObroty());
+        System.out.println(samochod.getSilnik().getObroty());
     }
     @FXML
     private void onStopButton() {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         samochod.wylacz();
-        System.out.println(samochod.silnik.getObroty());
+        System.out.println(samochod.getSilnik().getObroty());
     }
 
     @FXML
     private void onGearUpButton() throws SprzegloException {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         try{
             samochod.zwiekszBieg();
-            System.out.println(samochod.skrzynia.getBieg());
+            System.out.println(samochod.getSkrzynia().getBieg());
         }catch (Exception e){
             pokazBlad(e.getMessage());
         }
@@ -144,6 +171,10 @@ public class SamochodController implements SamochodListener {
 
     @FXML
     private void onGearDownButton() throws SprzegloException {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         try{
             samochod.zmniejszBieg();
         }catch(Exception e){
@@ -153,9 +184,13 @@ public class SamochodController implements SamochodListener {
 
     @FXML
     private void onThrottleUpButton(ActionEvent actionEvent) throws SilnikException {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
        try{
            samochod.zwiekszObroty();
-           System.out.println(samochod.silnik.getObroty());
+           System.out.println(samochod.getSilnik().getObroty());
        }catch (Exception e){
            pokazBlad(e.getMessage());
        }
@@ -163,9 +198,13 @@ public class SamochodController implements SamochodListener {
 
     @FXML
     private void onThrottleDownButton(ActionEvent actionEvent) throws SilnikException {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         try {
             samochod.zmniejszObroty();
-            System.out.println(samochod.silnik.getObroty());
+            System.out.println(samochod.getSilnik().getObroty());
         }catch (Exception e){
             pokazBlad(e.getMessage());
         }
@@ -174,11 +213,19 @@ public class SamochodController implements SamochodListener {
 
     @FXML
     private void onClutchPressButton(ActionEvent actionEvent) {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         samochod.wcisnijSprzeglo();
     }
 
     @FXML
     private void onClutchReleaseButton(ActionEvent actionEvent) {
+        if (samochod==null){
+            pokazBlad("Brak Wybranego samochodu");
+            return;
+        }
         samochod.zwolnijSprzeglo();
     }
 
@@ -195,6 +242,9 @@ public class SamochodController implements SamochodListener {
     }
 
     public void dodajSamochod(Samochod nowy) {
+        if(samochody.isEmpty()){
+            carImageView.setVisible(true);
+        }
         samochody.add(nowy);
         carComboBox.getSelectionModel().select(nowy);
         ustawAktywny(nowy);
@@ -217,10 +267,25 @@ public class SamochodController implements SamochodListener {
         alert.setContentText(wiadomosc);
         alert.showAndWait();
     }
+    private void wyczyscWidok() {
+        if(samochody.isEmpty()){
+            carImageView.setVisible(false);
+        }
+        for (TextField pole : new TextField[] {
+                modelTextField, registrationTextField, weightTextField, speedTextField,
+                carStateTextField, gearboxNameTextField, gearboxPriceTextField,
+                gearboxWeightTextField, gearCountTextField, gearTextField,
+                engineNameTextField, enginePriceTextField, engineWeightTextField,
+                maxRpmTextField, rpmTextField, clutchNameTextField,clutchPriceTextField, clutchWeightTextField, clutchStateTextField }) {
+            pole.clear();
+        }
+    }
 
-
-
-    private void refresh(){
+        private void refresh(){
+        if (samochod==null){
+            wyczyscWidok();
+            return;
+        }
         modelTextField.setText(samochod.getModel());
         registrationTextField.setText(samochod.getPlate());
         weightTextField.setText(String.valueOf(samochod.getWeight()));
@@ -230,24 +295,22 @@ public class SamochodController implements SamochodListener {
         else {
             carStateTextField.setText("wyłączony");
         }
-        rpmTextField.setText(String.valueOf(samochod.silnik.getObroty()));
-        maxRpmTextField.setText(String.valueOf(samochod.silnik.getMaxObroty()));
-        gearboxNameTextField.setText(samochod.skrzynia.getNazwa());
-        gearboxPriceTextField.setText(String.valueOf(samochod.skrzynia.getCena()));
-        gearboxWeightTextField.setText(String.valueOf(samochod.skrzynia.getWaga()));
-        gearCountTextField.setText(String.valueOf(samochod.skrzynia.getIloscBiegow()));
-        gearTextField.setText(String.valueOf(samochod.skrzynia.getBieg()));
-        engineNameTextField.setText(samochod.silnik.getNazwa());
-        enginePriceTextField.setText(String.valueOf(samochod.silnik.getCena()));
-        engineWeightTextField.setText(String.valueOf(samochod.silnik.getWaga()));
-        clutchNameTextField.setText(samochod.skrzynia.sprzeglo.getNazwa());
-        clutchPriceTextField.setText(String.valueOf(samochod.skrzynia.sprzeglo.getCena()));
-        clutchWeightTextField.setText(String.valueOf(samochod.skrzynia.sprzeglo.getWaga()));
-        clutchStateTextField.setText(samochod.skrzynia.sprzeglo.getStanSprzegla());
+        rpmTextField.setText(String.valueOf(samochod.getSilnik().getObroty()));
+        maxRpmTextField.setText(String.valueOf(samochod.getSilnik().getMaxObroty()));
+        gearboxNameTextField.setText(samochod.getSkrzynia().getNazwa());
+        gearboxPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getCena()));
+        gearboxWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getWaga()));
+        gearCountTextField.setText(String.valueOf(samochod.getSkrzynia().getIloscBiegow()));
+        gearTextField.setText(String.valueOf(samochod.getSkrzynia().getBieg()));
+        engineNameTextField.setText(samochod.getSilnik().getNazwa());
+        enginePriceTextField.setText(String.valueOf(samochod.getSilnik().getCena()));
+        engineWeightTextField.setText(String.valueOf(samochod.getSilnik().getWaga()));
+        clutchNameTextField.setText(samochod.getSkrzynia().getSprzeglo().getNazwa());
+        clutchPriceTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getCena()));
+        clutchWeightTextField.setText(String.valueOf(samochod.getSkrzynia().getSprzeglo().getWaga()));
+        clutchStateTextField.setText(samochod.getSkrzynia().getSprzeglo().getStanSprzegla());
         carImageView.setTranslateX(samochod.getPozycja().getX());
         carImageView.setTranslateY(samochod.getPozycja().getY());
         speedTextField.setText(String.format("%.1f", samochod.getPredkosc()));
-        carImageView.setTranslateX(samochod.getPozycja().getX());
-        carImageView.setTranslateY(samochod.getPozycja().getY());
     }
 }

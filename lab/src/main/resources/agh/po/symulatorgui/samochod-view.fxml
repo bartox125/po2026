@@ -37,7 +37,7 @@
             <Label text="Samochód:"/>
             <ComboBox fx:id="carComboBox" prefWidth="220" promptText="wybierz samochód"/>
             <Button fx:id="addCarButton" text="Dodaj nowy" onAction="#onAddCarButton"/>
-            <Button fx:id="removeCarButton" text="Usuń"/>
+            <Button fx:id="removeCarButton" text="Usuń" onAction="#onRemoveCarButton"/>
         </HBox>
     </top>
 
@@ -81,7 +81,7 @@
                                 <ColumnConstraints minWidth="110"/>
                                 <ColumnConstraints hgrow="ALWAYS"/>
                             </columnConstraints>
-                            <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <Label text="Nazwa" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                             <TextField fx:id="gearboxNameTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
                             <Label text="Cena" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                             <TextField fx:id="gearboxPriceTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" editable="false"/>

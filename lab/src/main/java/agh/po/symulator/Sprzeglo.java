@@ -1,7 +1,7 @@
 package agh.po.symulator;
 
 public class Sprzeglo extends Komponent {
-    boolean stanSprzegla;
+    private boolean stanSprzegla;
 
     public Sprzeglo(String nazwa, int waga, double cena) {
         super(nazwa, waga, cena);
@@ -15,6 +15,10 @@ public class Sprzeglo extends Komponent {
         stanSprzegla=false;
     }
 
+    public boolean czyWcisniete(){
+        return stanSprzegla;
+    }
+
     public String getStanSprzegla(){
         if (stanSprzegla){
             return "wciśnięte";
@@ -26,6 +30,6 @@ public class Sprzeglo extends Komponent {
 
     @Override
     public String toString() {
-        return "Sprzeglo " + nazwa + ": " + (stanSprzegla ? "wcisniete" : "zwolnione");
+        return "Sprzeglo " + getNazwa() + ": " + (stanSprzegla ? "wcisniete" : "zwolnione");
     }
 }

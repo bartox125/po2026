@@ -2,14 +2,8 @@ package agh.po.symulator;
 
 public class Silnik extends Komponent{
     static final int OBROTY_JALOWE = 800;
-    int maxObroty;
-    int obroty;
-
-//    public Silnik(String producent, String model, int maxObroty) {
-//        super(producent, model);
-//        this.maxObroty = Math.max(0, maxObroty);
-//        this.obroty = 0;
-//    }
+    private int maxObroty;
+    private int obroty;
 
     public Silnik(String nazwa, int waga, double cena, int maxObroty) {
         super(nazwa, waga, cena);
@@ -17,10 +11,10 @@ public class Silnik extends Komponent{
         this.obroty = 0;
     }
 
-    void uruchom(){
+    public void uruchom(){
         this.obroty=OBROTY_JALOWE;
     }
-    void zatrzymaj(){
+    public void zatrzymaj(){
         this.obroty=0;
     }
 
@@ -53,6 +47,6 @@ public class Silnik extends Komponent{
 
     @Override
     public String toString() {
-        return "Silnik " + nazwa + ": " + obroty + "/" + maxObroty + " obr/min";
+        return "Silnik " + getNazwa() + ": " + obroty + "/" + maxObroty + " obr/min";
     }
 }
