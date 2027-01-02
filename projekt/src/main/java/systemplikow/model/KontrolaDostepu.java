@@ -33,7 +33,7 @@ public class KontrolaDostepu {
     public void wymagajAdministratora(Uzytkownik u) throws BrakUprawnienException{
         Objects.requireNonNull(u,"u");
         if(!u.czyAdministrator()){
-            throw new BrakUprawnienException("Ta operacja wymaga uprawnień administatora!");
+            throw new BrakUprawnienException("Ta operacja wymaga uprawnień administratora!");
         }
     }
 }

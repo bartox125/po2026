@@ -33,9 +33,9 @@ kolumny, których zależności są już odhaczone. Po skończeniu zadania odhacz
 
 ## Etap 2 — logika (równolegle)
 
-| ID | Programista A | Zależy od |
+| ID | Programista A | Zależy od |  
 |---|---|---|
-| A3 | [ ] `KontrolaDostepu` + testy reguł D7, D8, D8a (administrator, właściciel, pozostali, `wymagajAdministratora`). Priorytet testów z `CLAUDE.md`. | A2, B1 |
+| A3 | [X] `KontrolaDostepu` + testy reguł D7, D8, D8a (administrator, właściciel, pozostali, `wymagajAdministratora`). Priorytet testów z `CLAUDE.md`. | A2, B1 |
 | A4 | [ ] `SystemPlikow`, operacje na drzewie: `znajdzWezel`, `utworzPlik`, `utworzKatalog`, `usun`, `usunKatalogRekurencyjnie`, `przenies`, `zmienNazwe`, `przejdzDo`, `listuj`, `odczytajPlik`, `zapiszPlik`, `zmienPrawa`, `zmienWlasciciela` + ochrona korzenia (D27) + testy wg sekwencji `02-*` | A3, B2 |
 
 | ID | Programista B | Zależy od |
